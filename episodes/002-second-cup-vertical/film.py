@@ -163,3 +163,5 @@ HIDE={k:_bg for k in('s07','s08','s11','s12')}
 OUT.location=(-1.0,4.0,5.65); OUT.rotation_euler=(Vector((.16,4.7,4.6))-OUT.location).to_track_quat('-Z','Y').to_euler(); OUT.data.size=1.0
 MOOD['storm']['out']=26; MOOD['warm']['out']=24
 WINL.location=(.15,3.98,4.8)   # was touching her nose
+WIN={'s07':[.36,.37,.675,.578],'s12':[.36,.37,.675,.578],'s08':[.04,.225,.95,.81],'s11':[.01,.185,.99,.81]}
+WIN.update({'s09':[0,0,0,0],'s10':[.37,0,1,.255]})   # no rain inside the room

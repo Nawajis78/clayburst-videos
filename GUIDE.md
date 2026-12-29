@@ -42,3 +42,8 @@ Everything is code and free: Blender (python package bpy) for the picture, Pytho
 - TITLE: emotional and short, max 90 characters, 0-1 emoji, honest, for example "He Pours Two Cups Every Morning. One Is Never Touched. ☕". No #shorts needed in it.
 - DESCRIPTION: 2-3 lines that open the feeling without giving away the end, one question for the comments, "ClayBurst: stories without words. New film every day.", then the line "Made with 3D claymation-style animation.", then at most 8 true hashtags such as #claymation #shortfilm #animation #emotional #storywithoutwords #shorts.
 - Save the film's film.py and sound.py on main and complete the line in episodes/LOG.md.
+
+## Lessons
+- `rain()` in an indoor shot falls over the whole picture unless WIN has an entry for that shot. Give every shot with rain a WIN: the window opening, or [0,0,0,0] when no window is visible. Only outdoor shots go without.
+- Light panels are invisible but real: a face or hand that touches one gets a white glare spot (`WINL` sits just outside the window). Move the light with LIGHT.location in film.py.
+- Episode 002 is the best example of a full vertical film: copy its room, cameras and stacking (clock, lamp and photo above, window in the middle, table below).
