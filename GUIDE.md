@@ -1,0 +1,44 @@
+# ClayBurst - how every film is made
+
+Channel: ClayBurst, @ClayBurst-Tales, channel ID UCKtQwpJvwxRFs1e5d0WLqmA.
+Everything is code and free: Blender (python package bpy) for the picture, Python for the sound. NEVER use Higgsfield, ElevenLabs or any other generator or paid service.
+
+## The owner's rules (29 Dec 2026)
+1. One film a day, 9:16 vertical, about one minute (aim 60-72 s including the end card).
+2. Not childish. Meaningful, emotional, slice-of-life stories for adults and teens, with one or a few main characters.
+3. No voice, no narration, no dialogue text, no music. Only sound effects, made by our own code (`sfxlib.py`).
+4. Best-looking picture we can make. The owner loved episode 001 "The Second Cup": match or beat its light, close-ups and quiet acting.
+5. The only words in a film are the title at the start and "ClayBurst" at the end (post.py adds both).
+
+## Story pattern (approved with episode 001)
+- ONE place, ONE or TWO characters, ONE small object that carries the meaning and has the strongest colour in the picture.
+- A habit or wish, shown and then repeated. Why it hurts is told by a picture (a photo, an empty chair, a small pair of shoes).
+- One event changes it. The character looks at the event, at the object, at the memory, and then chooses. This close-up is the heart of the film: hold it.
+- A warm result, then a last image that rhymes with the first one but has changed.
+- The first 2 seconds need movement and a question (Shorts viewers swipe): start on the object in close-up with something happening.
+- Understandable with the sound off, in every country. Emotions: missing someone, forgiveness, kindness of strangers, growing old, parents and children, courage, being seen, letting go. Hope at the end, never cheap.
+- Characters: different age, skin tone, clothes, job and place each time; India and the whole world. No mouths (that is our design; moustache, scarf or simply none).
+- Never: gore, self-harm, abuse shown, weapons, real people, brands, religion or politics as the topic, copies of other films. Read episodes/LOG.md and never repeat a place, object or twist.
+
+## Making a film
+1. `bash engine/setup.sh`, `export PYTHONPATH=$PWD/engine`. Make `episodes/NNN-name/` and work inside it. Copy the structure of `episodes/000-smoke-test/film.py` (smallest complete example). For acting, eye work and shot rhythm read `episodes/001-second-cup/shots.py`; for a rich room read its `world.py` (older 16:9 film with its own copies of the tools: learn from it, don't run it).
+2. `film.py` holds: TITLE, SIZE=(810,1440), the set, the characters, `reset(t)` (puts EVERYTHING back to its default for each frame), one function per shot, and `SHOTS=[(name,function,seconds),...]`. Optional: RATE={'s04':8} (8 pictures a second for slow close-ups, default 12), ZOOM={'s01':(from,to,x,y)} (slow camera push, up to about 1.12), WIN={'s07':[x0,y0,x1,y1]} (where rain may show, parts of the picture 0-1), HIDE={'s07':lambda:...} (hide the people for the rain's background picture), FLASH={'s07':[0.6]} (lightning), GAIN={'s07':1.25} (brightness), RAIN_SCALE, TITLE_Y.
+3. Tools. `kit.py`: `mat(colour,roughness,bump)`, `blob` (lumps joined into one piece), `path` (thick line for blob; use enough points or it looks like beads), `box`, `lathe` (cups, lamps, umbrellas), `Tube` (bendable), `empty`, `show`, `kf(t,(time,value),...)` smooth keyframes. `stage.py`: `mood('dawn'|'noon'|'dusk'|'grey'|'storm'|'warm')` and blends, lights, `chair`, `cup`, `tea`, sky. `people.py`: `Person(build,skin,cloth,hair,style,moustache,scarf,hood,scale,...)`, `.pose(loc,yaw,lean,head,look,lid,low,brow,hands,hrot,feet)`. `fx.py`: `camera`, `steam`, `rain`, `blink`, `shiver`.
+4. Size of things: a person sitting on a chair has hips at z 1.5, a table top is at 2.4, head centre is about 2.7 above the hips. Standing: hips at about 1.4*scale and give `feet`. Yaw 0 looks at the camera (camera is at negative y); positive yaw turns to the right of the picture.
+5. Vertical picture: keep the story in the middle, faces large, wide shots stacked in height (window or sky above, table or street below). Keep the lowest 20 % and the right edge free of important things, because YouTube's buttons cover them. The title sits at TITLE_Y .80; never over a face.
+6. `python3 ../../engine/render.py still s01:0.5 s01:2 ...` draws quick stills. LOOK at 2 or 3 of every shot on contact sheets and fix over several rounds: hands touch what they hold, feet stand on the floor, nothing floats, eyes look at the right thing, brows not angry by accident (brow second value: + is sad, about .4-.9), lids about .05-.35 when awake, no arm across a face, not too dark on a phone.
+7. `python3 ../../engine/render.py est` tells the render time. Keep the total under about 160. Cheap: still cameras, small movements, held poses. Costly: big moving things in close-up. Changing light redraws the whole picture, so do it in a few steps.
+8. `python3 ../../engine/render.py shots` renders everything (about 25 seconds per unit of `est`, 1 to 1.5 hours). Run it in the background and wait with commands under 10 minutes; it skips finished shots, so start it again if it stops. To redo one shot delete `fr/NAME`.
+9. `sound.py` with sfxlib: `start(seconds)`, `add(sound,time,volume,pan,reverb)`, `addst` for beds, `finish(seconds)`; total = all shots + 2 s. Sounds there: tick, ceramic, wood, thud, pour, cloth, scrape, bird, breath, drop, bed, thunder, sip; build others from `bp(nz(..))` and `modal`. Every visible action gets its sound, the room always has a quiet tone, and leave silence before the most important moment. Volumes: quiet actions .05-.12, loud ones .3. You cannot hear it, so check a loudness plot: nothing should jump out.
+10. `python3 ../../engine/post.py all` makes film.mp4 (1080x1920). Check with ffprobe and a contact sheet of the finished file.
+11. Thumbnail: `render.py thumb s09:3.4` (the strongest face, eyes visible), then `post.py thumb "TWO|WORDS" .74` makes thumb.jpg (1080x1920, under 2 MB). 1-3 short words, not over the face.
+
+## Publishing
+- Push film.mp4 and thumb.jpg (names without spaces) on a new branch `videos-YYYY-MM-DD` of this repo. Links: https://raw.githubusercontent.com/Nawajis78/clayburst-videos/videos-YYYY-MM-DD/NAME. A range request must answer 206. Files under 95 MB.
+- Sheet "ClayBurst Uploader", spreadsheetId 1jbUuQEdC7VOW7fLBOxCvT407gZ-hU-5dlzebTl1VelA, tab Sheet1. Columns A-K: Status, Title, Description, Publish at, Video link, Thumbnail link, Video ID, Message, Session, Tries, Tags. Its script checks every 10 minutes, uploads as private, and YouTube publishes at the given time.
+- One film a day at 18:00 IST. Publish at is text like 2026-12-30T18:00:00+05:30, at least 45 minutes ahead. Leave G-J empty. Write column A = WAITING last.
+- The uploader is connected only when some row has a Video ID. If no row has one, use Status HOLD instead of WAITING.
+- Never change old rows, except HOLD rows as the task says. Never set a row with a Video ID back to WAITING. Never use the CuHan, FactChecks or JihanXD sheets.
+- TITLE: emotional and short, max 90 characters, 0-1 emoji, honest, for example "He Pours Two Cups Every Morning. One Is Never Touched. ☕". No #shorts needed in it.
+- DESCRIPTION: 2-3 lines that open the feeling without giving away the end, one question for the comments, "ClayBurst: stories without words. New film every day.", then the line "Made with 3D claymation-style animation.", then at most 8 true hashtags such as #claymation #shortfilm #animation #emotional #storywithoutwords #shorts.
+- Save the film's film.py and sound.py on main and complete the line in episodes/LOG.md.
