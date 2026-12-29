@@ -4,6 +4,7 @@ Channel: ClayBurst, @ClayBurst-Tales, channel ID UCKtQwpJvwxRFs1e5d0WLqmA.
 Everything is code and free: Blender (python package bpy) for the picture, Python for the sound. NEVER use Higgsfield, ElevenLabs or any other generator or paid service.
 
 ## The owner's rules (29 Dec 2026)
+0. ONLY Shorts. Never make or upload a long-form or horizontal (16:9) video (owner, 29 Dec 2026). The one from 29 Dec 2026 was a single exception.
 1. Exactly ONE Short a day, never more (owner, 29 Dec 2026, said twice). If a day's 18:00 is taken, use the next free day. 9:16 vertical, about one minute (aim 60-72 s including the end card).
 2. Not childish. Meaningful, emotional, slice-of-life stories for adults and teens, with one or a few main characters.
 3. No voice, no narration, no dialogue text, no music. Only sound effects, made by our own code (`sfxlib.py`).
