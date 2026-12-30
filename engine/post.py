@@ -22,6 +22,13 @@ def rain_layer(tick,sc):
         for _ in range(int(cnt/sc)):
             x=r.uniform(-60,OW+60); y=r.uniform(-80,OH); l=L*sc*r.uniform(.7,1.3); cv2.line(m,(int(x),int(y)),(int(x-l*.1),int(y+l)),al*r.uniform(.5,1),max(1,int(w*sc*.8)),cv2.LINE_AA)
     return cv2.GaussianBlur(m,(0,0),.9*sc)[...,None]
+_fl=random.Random(11); FLAKES=[(_fl.random(),_fl.random(),_fl.random(),_fl.uniform(0,6.3)) for _ in range(330)]
+def snow_layer(t,sc):
+    m=np.zeros((OH,OW),'f'); far=np.zeros((OH,OW),'f')
+    for x,y,d,ph in FLAKES:
+        v=.045+.10*d; Y=((y+t*v)%1.08-.04)*OH; X=((x+.022*math.sin(t*(.7+d)+ph)-t*.012*(1+d))%1.06-.03)*OW; R=(1.3+4.6*d**2.2)*sc
+        cv2.circle(far if d<.72 else m,(int(X*8),int(Y*8)),int(R*8),.45+.4*d,-1,cv2.LINE_AA,3)
+    return np.maximum(cv2.GaussianBlur(far,(0,0),.9*sc),cv2.GaussianBlur(m,(0,0),2.0*sc))[...,None]
 _mk={}
 def rmask(n,im):
     if n not in _mk:
@@ -45,6 +52,7 @@ def grade(n,i,tk,meta):
     im=cv2.resize(cv2.imread(f'fr/{n}/{i:03d}.jpg'),(OW,OH),interpolation=cv2.INTER_LANCZOS4).astype('f'); im+=(im-cv2.GaussianBlur(im,(0,0),1.6))*.35
     im=tone(im,n); M=meta[i]
     if M['rain']: im=im+rmask(n,im)*rain_layer(tk,P['rain_scale'].get(n,1.2))*np.array([215,200,185],'f')*.75
+    if M.get('snow'): a=rmask(n,im)*snow_layer(tk/12,P['rain_scale'].get(n,1.2))*.8; im=im+(np.array([245,232,222],'f')-im)*a
     if M['steam']: im=im+(np.array([225,236,244],'f')-im)*steam_layer(M['steam'],tk/12)*.5
     for a in P['flash'].get(n,[]):
         for d,q in((0,1),(.09,.25),(.17,.75),(.25,.35),(.33,.15)):

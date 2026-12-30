@@ -23,11 +23,13 @@ class Person:
         if style=='balding':
             for q in(-1,1): blob([(q*.62*f,.16,.78,.16,.3,.26),(q*.56*f,.36,.6,.18,.24,.3),(q*.6*f,.02,.9,.1,.16,.14)],HM,vox=.035,lump=.05,freq=5,parent=h)
             blob([(0,.42*f,.7,.45,.25,.4)],HM,lump=.05,freq=5,parent=h)
-        elif style in('bob','short','bun'):
-            fr=path([(-.5*f,-.3*f,.95,.17*f),(-.1,-.46*f,1.08,.15*f),(.4*f,-.36*f,1.0,.16*f)]) if style!='bun' else []
+        elif style in('bob','short','bun','long'):          # long = bob without a fringe (eyebrows stay visible)
+            fr=path([(-.5*f,-.3*f,.95,.17*f),(-.1,-.46*f,1.08,.15*f),(.4*f,-.36*f,1.0,.16*f)]) if style in('bob','short') else []
             sd=path([(-.55*f,-.12,.8,.14*f),(-.57*f,-.12,.35 if style!='short' else .62,.1*f)])+path([(.55*f,-.12,.8,.14*f),(.57*f,-.12,.35 if style!='short' else .62,.1*f)])
+            if style=='long': sd=[q for sg in(-1,1) for q in path([(sg*.16*f,-.40*f,1.14,.13),(sg*.52*f,-.26*f,.98,.16),(sg*.62*f,-.10,.62,.16),(sg*.62*f,-.06,.12,.17)])]
+            if style in('bun','long'): fr=[(0,.04,1.0,.52*f/.85,.47*f/.85,.35)]        # covers the crown so no skin shows through
             blob([(0,.15,.78,.66*f,.56*f,.58)]+fr+sd,HM,parent=h,lump=.04,freq=4)
-            if style=='bob': s.bob=blob([(0,.25,.35,.62*f,.45*f,.5)],HM,parent=h,lump=.05,freq=4)
+            if style in('bob','long'): s.bob=blob([(0,.25,.35,.62*f,.45*f,.5)],HM,parent=h,lump=.05,freq=4)
             if style=='bun': blob([(0,.42*f,1.22,.3*f)],HM,parent=h,lump=.03,freq=4)
         elif style=='cap':
             blob([(0,.05,.95,.68*f,.66*f,.36)],HM,parent=h,lump=.03); blob([(0,-.55*f,.93,.42*f,.32*f,.07)],HM,parent=h,lump=.02)
@@ -38,17 +40,18 @@ class Person:
             g=1.15 if man else 1
             blob([(.5*g*math.cos(a),-.05+.46*g*math.sin(a),2.12+.04*math.sin(3*a),.17,.17,.2) for a in np.linspace(0,2*math.pi,40)]+path([(.25*g,-.52*g,2.05,.15),(.32*g,-.72*g,1.35,.16)]),mat(scarf,.85,.7),parent=r,lump=.035,freq=4)
         # face rig
-        s.eye=[];s.lid=[];s.brow=[]; ex,ey,ez,er=(.25,-.5,.72,.165) if man else (.215,-.44,.64,.15); s.br=(ex,ey,ez,er)
+        s.eye=[];s.lid=[];s.brow=[];s.lash=[]; ex,ey,ez,er=(.25,-.5,.72,.165) if man else (.215,-.44,.64,.15); s.br=(ex,ey,ez,er)
         for q in(-1,1):
             blob([(q*ex,ey,ez,er)],mat('f4ecdd',.25,.1),vox=.028,smooth=2,lump=0,parent=h)
             p=empty((q*ex,ey,ez),h); s.eye.append(p); blob([(0,-er*.87,0,er*.56,er*.3,er*.56)],mat('1c1210',.15,0,spec=.7),vox=.014,smooth=2,lump=0,parent=p)
             blob([(-.035,-er*1.13,.04,er*.13)],mat('ffffff',.3,0,emit=.7),vox=.007,smooth=1,lump=0,parent=p)
+            s.lash.append(blob([(q*ex+er*.92*math.sin(a),ey-er*(.30+.80*math.cos(a)),ez-er*(.30+.42*math.cos(a)),.022) for a in np.linspace(-1.25,1.25,26)],mat('2a1812',.6,.1),vox=.014,smooth=2,lump=0,parent=h))
             L=[]
             for sg in(1,-1):
                 n=[(er*1.13*math.cos(a),er*1.13*math.sin(a)) for a in np.linspace(math.pi/2,0,9)]
                 l=lathe(n+[(er*1.02,0)],mat(skin,.5,.2),seg=28,lump=.003,parent=h); l.location=(q*ex,ey,ez); L.append(l)
             s.lid.append(L)
-            b=blob(path([(-.17,0,0,.05),(0,-.03,.035,.06),(.17,0,0,.045)],8),HM,vox=.022,smooth=2,lump=.015 if man else .005,freq=7,parent=h); s.brow.append(b)
+            bk=1 if man else .7; b=blob(path([(-.17,0,0,.05*bk),(0,-.03,.035,.06*bk),(.17,0,0,.045*bk)],8),HM,vox=.022,smooth=2,lump=.015 if man else .005,freq=7,parent=h); s.brow.append(b)
         s.arm=[Tube(cloth) for _ in(0,1)]; s.hand=[]; s.legm=mat(legs,.75,.6); s.leg=[Tube(s.legm) for _ in(0,1)]; s.shoe=[blob([(0,0,.13,.2,.24,.15),(0,-.22,.1,.19,.24,.12)],mat(shoes,.5,.5),vox=.035) for _ in(0,1)]
         for q in(-1,1):
             e=empty(); m=mat(skin,.5,.45)
@@ -58,7 +61,10 @@ class Person:
         head=(yaw,pitch,roll) look=(yaw,pitch) lid 0 open..1 closed brow=(raise,sadness)"""
         s.root.location=loc; s.root.rotation_euler=(lean,0,yaw); k=s.k; s.root.scale=(k*(1+breath*.4),k*(1+breath),k*(1+breath*.6))
         s.neck.rotation_euler=(-head[1],head[2],head[0]); s.neck.location=(0,-.06,2.05+breath*.8)
-        for p in s.eye: p.rotation_euler=(-look[1],0,look[0])
+        for p in s.eye:
+            p.rotation_euler=(-look[1],0,look[0])
+            if s.vis: show(p,lid<.8)          # a closed lid hides the pupil (sleeping, blinking)
+        if s.vis: show(s.lash,lid>=.8)
         for L in s.lid:
             L[0].rotation_euler=(math.radians(-38+lid*88)+0*math.pi,0,0); L[1].rotation_euler=(math.pi+math.radians(28-low*60),0,0)
         ex,ey,ez,er=s.br

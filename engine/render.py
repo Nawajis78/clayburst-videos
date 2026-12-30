@@ -55,9 +55,9 @@ def init(w,h):
     setup(w,h,8); c=sc.cycles; c.use_adaptive_sampling=False; c.max_bounces=2; c.diffuse_bounces=2; c.denoising_prefilter='FAST'; c.denoising_quality='BALANCED'
     sc.render.image_settings.file_format='PNG'; sc.render.image_settings.compression=5
 def pose(i,t):
-    fx.META.clear(); fx.META.update(steam=[],rain=False)
+    fx.META.clear(); fx.META.update(steam=[],rain=False,snow=False)
     SUN.rotation_euler=(Vector((0,0,2))-Vector((5,14,11.5))).to_track_quat('-Z','Y').to_euler(); S.reset(t); S.SHOTS[i][1](t)
-def light_key(): return tuple(round(x,3) for x in SUN.rotation_euler)+tuple(round(l.data.energy,1) for l in(SUN,KEY,FILL,WINL,LAMP,RIM,OUT))
+def light_key(): return tuple(round(x,3) for x in SUN.rotation_euler)+tuple(round(l.data.energy,1) for l in(SUN,KEY,FILL,WINL,LAMP,RIM,OUT)+tuple(getattr(S,'LIGHTS',())))
 def shot(i):
     name,f,d=S.SHOTS[i]; D=f'fr/{name}'
     if os.path.exists(f'{D}/meta.json'): print('SKIP',name,flush=True); return
@@ -66,14 +66,14 @@ def shot(i):
         pose(i,n/fps); st=state(); L=light_key()
         if cur is None or L!=lk: cur=rend(TMP,SPP*3 if cur is None else SPP*2); ar+=1
         else:
-            for b in regions(prev,st):
+            for b in regions(prev,st,getattr(S,'MARGIN',{}).get(name,24)):
                 b=[round(b[0]*W_)/W_,round(b[1]*H_)/H_,round(b[2]*W_)/W_,round(b[3]*H_)/H_]
                 p=rend(TMP,SPP,b); m=Image.new('L',p.size,0); x0,y0=round(b[0]*W_),round(b[1]*H_); e=9
                 ImageDraw.Draw(m).rectangle((e if x0>0 else -30,e if y0>0 else -30,p.width-1-e if b[2]<1 else p.width+30,p.height-1-e if b[3]<1 else p.height+30),fill=255)
                 cur=cur.copy(); cur.paste(p,(x0,y0),m.filter(ImageFilter.GaussianBlur(4))); ar+=(b[2]-b[0])*(b[3]-b[1])
         prev=st; lk=L; cur.save(f'{D}/{n:03d}.jpg',quality=96,subsampling=0); meta.append(json.loads(json.dumps(fx.META)))
-    if any(m['rain'] for m in meta) and name in getattr(S,'HIDE',{}):
-        pose(i,0.); S.HIDE[name](); rend(f'{D}/bg.png',SPP*2)
+    if any(m['rain'] or m.get('snow') for m in meta) and name in getattr(S,'HIDE',{}):
+        pose(i,getattr(S,'HIDE_T',{}).get(name,0.)); S.HIDE[name](); rend(f'{D}/bg.png',SPP*2)
     json.dump(meta,open(f'{D}/meta.json','w')); print('SHOT',name,'area',round(ar,1),'sec',round(time.time()-t0),flush=True)
 def plan():
     json.dump(dict(shots=[[s[0],s[2]] for s in S.SHOTS],rate=RATE,zoom=getattr(S,'ZOOM',{}),win=getattr(S,'WIN',{}),flash=getattr(S,'FLASH',{}),gain=getattr(S,'GAIN',{}),title=S.TITLE,title_y=getattr(S,'TITLE_Y',.80),rain_scale=getattr(S,'RAIN_SCALE',{})),open('plan.json','w'))
@@ -84,7 +84,7 @@ if m=='est':
         fx.LOCK.clear(); prev=lk=None; ar=1; fps=RATE.get(name,12)
         for n in range(round(d*fps)):
             pose(i,n/fps); st=state(); L=light_key()
-            if prev is not None: ar+=1 if L!=lk else sum((b[2]-b[0])*(b[3]-b[1]) for b in regions(prev,st))
+            if prev is not None: ar+=1 if L!=lk else sum((b[2]-b[0])*(b[3]-b[1]) for b in regions(prev,st,getattr(S,'MARGIN',{}).get(name,24)))
             prev=st; lk=L
         print('EST',name,round(ar,1),flush=True); tot+=ar
     print('EST total',round(tot,1),'= about',round(tot*.55),'minutes; keep it under 160'); print('film length',round(sum(s[2] for s in S.SHOTS)+2,1),'s')

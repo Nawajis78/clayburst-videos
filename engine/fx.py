@@ -11,6 +11,9 @@ def steam(i,pos,a):
     if a>.03:
         bpy.context.view_layer.update(); p=w2c(sc,CAM,Vector(pos)); q=w2c(sc,CAM,Vector((pos[0],pos[1],pos[2]+1))); META['steam'].append([i,p.x,1-p.y,q.y-p.y,float(a)])
 def rain(on=True): META['rain']=bool(on)
+def snow(on=True):
+    """soft falling snow; uses WIN / HIDE / RAIN_SCALE exactly like rain"""
+    META['snow']=bool(on)
 def blink(t,at,base):
     """eyelid value with blinks at the given times"""
     for a in at:
