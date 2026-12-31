@@ -21,6 +21,17 @@ Everything is code and free: Blender (python package bpy) for the picture, Pytho
 - Characters: different age, skin tone, clothes, job and place each time; India and the whole world. No mouths (that is our design; moustache, scarf or simply none).
 - Never: gore, self-harm, abuse shown, weapons, real people, brands, religion or politics as the topic, copies of other films. Read episodes/LOG.md and never repeat a place, object or twist.
 
+## Writing the story (owner's wish, 31 Dec 2026)
+Before building, load the owner's skill `hooked-story-writer` (it may be listed as `anthropic-skills:hooked-story-writer`) and use its "wordless and emotional" mode. If it does not load, use this short version:
+1. Write at least five one-sentence stories (who wants what, what stands in the way, what they choose, what it turns out to mean) and choose the best.
+2. Settle who, want, wound, wall, stakes, turn and cost. Link every beat to the next with "but" or "therefore", never "and then".
+3. Write three different openings and keep the one that is clear in 3 seconds without sound and raises one question.
+4. The object returns three times and means something new each time.
+5. Hide two small clues early. The turn changes what an earlier scene meant, comes from a character's choice, and must not be easy to guess from the opening.
+6. Score hook, care, rising trouble, surprise, payoff and freshness from 1 to 5. Rewrite anything under 4 before building.
+The owner's rules in this guide always win over the skill: no voice, no dialogue, no music, no words in the film except the title and the end card, one Short a day. Leave out the skill's spoken lines, voice marks and on-screen text.
+Lesson from 004: the second character's secret was shown early (s05 to s08), so the turn could be guessed. Hide it better.
+
 ## Making a film
 1. `bash engine/setup.sh`, `export PYTHONPATH=$PWD/engine`. Make `episodes/NNN-name/` and work inside it. Copy the structure of `episodes/000-smoke-test/film.py` (smallest complete example). For acting, eye work and shot rhythm read `episodes/001-second-cup/shots.py`; for a rich room read its `world.py` (older 16:9 film with its own copies of the tools: learn from it, don't run it).
 2. `film.py` holds: TITLE, SIZE=(810,1440), the set, the characters, `reset(t)` (puts EVERYTHING back to its default for each frame), one function per shot, and `SHOTS=[(name,function,seconds),...]`. Optional: RATE={'s04':8} (8 pictures a second for slow close-ups, default 12), ZOOM={'s01':(from,to,x,y)} (slow camera push, up to about 1.12), WIN={'s07':[x0,y0,x1,y1]} (where rain may show, parts of the picture 0-1), HIDE={'s07':lambda:...} (hide the people for the rain's background picture), FLASH={'s07':[0.6]} (lightning), GAIN={'s07':1.25} (brightness), RAIN_SCALE, TITLE_Y.
