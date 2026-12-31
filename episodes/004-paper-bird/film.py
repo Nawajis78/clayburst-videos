@@ -263,3 +263,8 @@ MARGIN=dict(s02=60,s05=70,s12=80,s17=50)
 TITLE='The Paper Bird'; SIZE=(810,1440); TITLE_Y=.80
 RATE={k:8 for k in('s04','s07','s10','s14')}
 ZOOM=dict(s03=(1.0,1.12,.5,.35),s13=(1.0,1.1,.5,.5),s14=(1.02,1.12,.5,.45),s10=(1.0,1.08,.5,.4),s12=(1.0,1.08,.5,.45),s17=(1.08,1.0,.5,.4),s08a=(1.03,1.03,.5,.6),s08b=(1.03,1.03,.5,.6),s08c=(1.03,1.03,.5,.6),s09=(1.03,1.06,.5,.6))
+import os
+def thumb(t):          # only for the thumbnail:  THUMB=1 python3 render.py thumb tt:0
+    kept(); aim(KEY,(-2.2,-8,6.5),(0,-1,4)); KEY.data.energy=330; camera((.0,-7.2,4.3),(0,-1,3.22),48,.45,focus=(0,-1.4,4.4)); BOY.show(True); p=(0,-1.95,2.98); BIRD.put(p,(PI/2-.12,0,0),.92,0,1.3)
+    BOY.pose(loc=(0,-1,1.75),yaw=0,hands=[(-.60,-1.98,2.9),(.60,-1.98,2.9)],hrot=[(0,0,.3),(0,0,-.3)],head=(0,.10,.05),look=(0,.05),lid=.02,brow=(.04,1.1)); tear(-.25,.42)
+if os.environ.get('THUMB'): SHOTS.append(('tt',thumb,1.0))
