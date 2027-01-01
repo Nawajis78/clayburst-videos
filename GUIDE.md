@@ -68,3 +68,8 @@ Lesson from 004: the second character's secret was shown early (s05 to s08), so 
 - Lights outside a small room are blocked by its side walls: move KEY and FILL in front of the open side (`aim`), or the people turn black.
 - Put a dark plate under wooden floors, otherwise the bright sky shines through the gaps. Style 'short' hair hides the brows when the raise is above about .1.
 - Time: load 80 s, 18 half-size stills about 4 minutes, real render about 24-28 s per unit of `est` (est 182 took 95 minutes).
+- Episode 005 is the best example for outdoors: a river valley with gradient sky (`MIXS`, give a mood `top=` for the upper sky and `sky=` near the hills), a boat in its own directions (`W(x,y,z)`, `sit(person,'row'|'pas')`, `rowing`), a jar whose stones are poured out, and big open and pinching hands for close shots (`openhand`, `pinch`). `light_(mood,y)` moves KEY and FILL along when the scene is further back.
+- Same camera twice is the strongest trick for a turn without words: s05 and s15 (three pebbles, later with the bridge behind them), s01 and s12 (palm), s03, s09 and s17 (the river).
+- Engine: `blob` is now fast with hundreds of lumps (before, 250 lumps took minutes). New hair style 'braids' (ties in the colour of `trim`).
+- In wide shots aim the camera lower, so that the story stays above the lowest 20 %. Write down who holds the object in each shot before rendering (in 005 the pebble was nearly in two places).
+- Real render time for 005: est 161 took 75 to 80 minutes.
