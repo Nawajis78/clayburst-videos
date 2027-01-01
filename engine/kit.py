@@ -62,12 +62,17 @@ def finish(o,m,vox,smooth,lump,freq):
         for v,n in zip(me.vertices,ns): v.co+=n*lump*(noise.noise(v.co*freq+off)+.4*noise.noise(v.co*freq*2.4+off))
     me.polygons.foreach_set('use_smooth',[True]*len(me.polygons))
     me.materials.clear(); me.materials.append(m); return o
+_SPH=[]
+def _sphere():
+    if not _SPH:
+        bm=bmesh.new(); bmesh.ops.create_uvsphere(bm,u_segments=24,v_segments=14,radius=1); bm.verts.index_update(); _SPH.extend([np.array([v.co[:] for v in bm.verts]),[tuple(v.index for v in f.verts) for f in bm.faces]]); bm.free()
+    return _SPH
 def blob(l,m,vox=.045,smooth=5,lump=.03,freq=2,parent=None,loc=(0,0,0),rot=(0,0,0)):
-    bm=bmesh.new()
-    for s in l:
+    SV,SF=_sphere(); V=[]; F=[]; n=len(SV)
+    for i,s in enumerate(l):
         x,y,z,rx=s[:4]; ry=s[4] if len(s)>4 else rx; rz=s[5] if len(s)>5 else rx
-        bmesh.ops.create_uvsphere(bm,u_segments=24,v_segments=14,radius=1,matrix=Matrix.Translation((x,y,z))@Matrix.Diagonal((rx,ry,rz,1)))
-    me=bpy.data.meshes.new('b'); bm.to_mesh(me); bm.free(); o=link(me,'b',parent); finish(o,m,vox,smooth,lump,freq); o.location=loc; o.rotation_euler=rot; return o
+        V.append(SV*(rx,ry,rz)+(x,y,z)); F.extend(tuple(a+i*n for a in f) for f in SF)
+    me=bpy.data.meshes.new('b'); me.from_pydata(np.concatenate(V).tolist(),[],F); me.update(); o=link(me,'b',parent); finish(o,m,vox,smooth,lump,freq); o.location=loc; o.rotation_euler=rot; return o
 def path(pts,n=10):
     out=[]
     for a,b in zip(pts,pts[1:]):

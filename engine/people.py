@@ -23,13 +23,17 @@ class Person:
         if style=='balding':
             for q in(-1,1): blob([(q*.62*f,.16,.78,.16,.3,.26),(q*.56*f,.36,.6,.18,.24,.3),(q*.6*f,.02,.9,.1,.16,.14)],HM,vox=.035,lump=.05,freq=5,parent=h)
             blob([(0,.42*f,.7,.45,.25,.4)],HM,lump=.05,freq=5,parent=h)
-        elif style in('bob','short','bun','long'):          # long = bob without a fringe (eyebrows stay visible)
+        elif style in('bob','short','bun','long','braids'):          # long = bob without a fringe (eyebrows stay visible)
             fr=path([(-.5*f,-.3*f,.95,.17*f),(-.1,-.46*f,1.08,.15*f),(.4*f,-.36*f,1.0,.16*f)]) if style in('bob','short') else []
             sd=path([(-.55*f,-.12,.8,.14*f),(-.57*f,-.12,.35 if style!='short' else .62,.1*f)])+path([(.55*f,-.12,.8,.14*f),(.57*f,-.12,.35 if style!='short' else .62,.1*f)])
             if style=='long': sd=[q for sg in(-1,1) for q in path([(sg*.16*f,-.40*f,1.14,.13),(sg*.52*f,-.26*f,.98,.16),(sg*.62*f,-.10,.62,.16),(sg*.62*f,-.06,.12,.17)])]
-            if style in('bun','long'): fr=[(0,.04,1.0,.52*f/.85,.47*f/.85,.35)]        # covers the crown so no skin shows through
+            if style in('bun','long','braids'): fr=[(0,.04,1.0,.52*f/.85,.47*f/.85,.35)]        # covers the crown so no skin shows through
             blob([(0,.15,.78,.66*f,.56*f,.58)]+fr+sd,HM,parent=h,lump=.04,freq=4)
             if style in('bob','long'): s.bob=blob([(0,.25,.35,.62*f,.45*f,.5)],HM,parent=h,lump=.05,freq=4)
+            if style=='braids':                                  # two braids over the shoulders, ties in the colour of `trim`
+                for q in(-1,1):
+                    blob([(q*(.60+.05*math.sin(i*.5))*f,-.10-.03*i,.42-.155*i,.135*f-.006*i,.13*f-.006*i,.115) for i in range(6)],HM,vox=.03,smooth=2,parent=h,lump=.015,freq=6)
+                    blob([(q*.62*f,-.28,-.48,.11*f,.11*f,.055)],mat(trim,.6),vox=.022,lump=0,parent=h); blob([(q*.63*f,-.30,-.60,.10*f,.09*f,.12)],HM,vox=.03,parent=h,lump=.02)
             if style=='bun': blob([(0,.42*f,1.22,.3*f)],HM,parent=h,lump=.03,freq=4)
         elif style=='cap':
             blob([(0,.05,.95,.68*f,.66*f,.36)],HM,parent=h,lump=.03); blob([(0,-.55*f,.93,.42*f,.32*f,.07)],HM,parent=h,lump=.02)
