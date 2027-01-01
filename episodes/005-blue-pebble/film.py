@@ -270,8 +270,16 @@ def s_knows(t):
 def s_home(t):            # now she rows
     wide('gold'); show(BRIDGE,True); x=2.0-.62*t; boat((x,0,-.05+.04*math.sin(t*3)),.10,True); KEY.data.energy*=1.2
     rowing(WOM,t,T=2.0,head=(0,.02,0)); sit(OLD,'pas',hands=[W(1.35,.35,1.5),W(1.35,-.35,1.5)],head=(kf(t,(1.5,.15),(2.8,1.05)),kf(t,(1.5,.05),(2.8,.24)),0),look=(.2,.15),brow=(.2,.5),low=.3)
-SHOTS=[('s01',s_palm,3.6),('s02',s_letin,3.6),('s03',s_cross,3.2),('s04',s_jar,3.3),('s05',s_three,3.0),('s06',s_rain,3.5),('s07',s_sees,2.6),('s08',s_leaves,3.2),('s09',s_bridge,3.2),('s10',s_nobody,3.4),('s11',s_pour,4.0),('s12',s_again,3.0),('s13',s_face,3.4),('s14',s_her,3.0),('s15',s_reveal,4.2),('s16',s_knows,3.4),('s17',s_home,6.0)]
+SHOTS=[('s01',s_palm,2.5),('s02',s_letin,3.6),('s03',s_cross,3.2),('s04',s_jar,3.3),('s05',s_three,3.0),('s06',s_rain,3.5),('s07',s_sees,2.6),('s08',s_leaves,3.2),('s09',s_bridge,3.2),('s10',s_nobody,3.4),('s11',s_pour,4.0),('s12',s_again,3.0),('s13',s_face,3.4),('s14',s_her,3.0),('s15',s_reveal,4.2),('s16',s_knows,3.4),('s17',s_home,6.0)]
 TITLE='The Blue Pebble'; SIZE=(810,1440); TITLE_Y=.78
 MARGIN=dict(s02=50,s08=50)
 RATE=dict(s07=8,s10=8,s13=8,s14=8,s16=8)
 ZOOM=dict(s01=(1.0,1.07,.5,.45),s09=(1.0,1.08,.5,.45),s13=(1.0,1.08,.5,.42),s14=(1.0,1.06,.5,.42),s15=(1.0,1.05,.5,.5),s16=(1.02,1.12,.5,.42),s17=(1.08,1.0,.5,.6))
+import os
+def thumb(t):             # only for the thumbnail:  THUMB=1 python3 ../../engine/render.py thumb tt:0
+    light_('gold',OY); show(BRIDGE,False); MIXS.inputs[6].default_value=(.10,.30,.42,1); MIXS.inputs[7].default_value=(.02,.08,.16,1); SUN.data.energy*=.22; BG.inputs[1].default_value=.20; boat((0,OY,0),-1.45)
+    aim(KEY,(-3.4,OY-6.0,6.2),(0,OY+.6,3.6)); KEY.data.energy=420; KEY.data.color=(1,.78,.52); FILL.data.energy=60; aim(RIM,(3.6,OY+3.6,5.6),(0,OY+.9,3.8)); RIM.data.energy=520; RIM.data.color=(.45,.72,1)
+    camera((.1,OY-5.5,4.25),(.0,OY+.9,3.62),50,1.1,focus=(0,OY+.1,3.5))
+    sit(OLD,'row',hands=[W(-.9,-.6,1.2),W(-.9,.6,1.2)],head=(0,-.20,.05),look=(0,-.30),lid=.03,brow=(.22,1.15)); show([OLD.arm[0].o,OLD.hand[0]],False); tear(-.27,.50)
+    put(PALMO,(-.30,OY-1.55,2.62),(-.12,0,.10),.92); put(PEB,(-.02,OY-1.58,2.90),(.25,0,.25),1.5)
+if os.environ.get('THUMB'): SHOTS.append(('tt',thumb,1.0))

@@ -67,7 +67,7 @@ def frames(n,only=None):
         if (i,tk)!=key: base=grade(n,i,tk,meta); key=(i,tk)
         z=z0+(z1-z0)*ss(t/d); o=cv2.warpAffine(base,np.array([[z,0,fx*OW*(1-z)],[0,z,fy*OH*(1-z)]]),(OW,OH),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)*VIG
         if first:
-            a=ss((t-1.1)/.4)*(1-ss((t-2.9)/.5)); sh=cv2.GaussianBlur(T,(0,0),9)[...,None]; o=o*(1-sh*.6*a)*(1-.18*a); o=o*(1-T*a)+T*a*INK          # never fade in from black: the first frame decides whether people swipe
+            a=ss((t-.7)/.35)*(1-ss((t-min(2.9,d-.4))/.35)); sh=cv2.GaussianBlur(T,(0,0),9)[...,None]; o=o*(1-sh*.6*a)*(1-.18*a); o=o*(1-T*a)+T*a*INK          # never fade in from black: the first frame decides whether people swipe
         if last: o=o*(1-ss((t-(d-.6))/.55))
         o=o+GRAIN[k%5][(k*13)%64:(k*13)%64+OH,(k*29)%64:(k*29)%64+OW][...,None]*(.4+.6*np.clip(o.mean(2,keepdims=True)/90,0,1)); yield np.clip(o,0,255).astype('uint8')
     if last and only is None:
@@ -84,11 +84,26 @@ if sys.argv[1]=='still':
     for a in sys.argv[2:]:
         n,t=a.split(':')
         for o in frames(n,int(float(t)*24)): cv2.imwrite(f'still/post_{n}_{t}.jpg',o)
-elif sys.argv[1]=='thumb':     # thumb "WORDS" y : big words on thumb_base.png -> thumb.jpg
-    im=cv2.imread('thumb_base.png').astype('f'); OW,OH=1080,1920; g=im.mean(2,keepdims=True); im=(g+(im-g)*1.18)*1.18; y=float(sys.argv[3])
-    for j,l in enumerate(sys.argv[2].split('|')):
-        T=text(l,190,2,y+j*.095,'lilita.ttf'); sh=np.clip(cv2.GaussianBlur(cv2.dilate(T,np.ones((19,19))),(0,0),5),0,1)[...,None]; im=im*(1-sh*.85); im=im*(1-T)+T*np.array([205,238,255],'f')
-    cv2.imwrite('thumb.jpg',np.clip(im,0,255).astype('uint8'),[cv2.IMWRITE_JPEG_QUALITY,90])
+elif sys.argv[1]=='thumb':     # thumb "WORDS|WORDS" y [zoom cx cy]: thumb_base.png -> thumb.jpg and thumb_small.png (how it looks on a phone)
+    im=cv2.imread('thumb_base.png').astype('f'); OW,OH=1080,1920; z,cx,cy=[float(q) for q in (sys.argv[4:7] if len(sys.argv)>6 else (1,.5,.5))]; L=[l for l in sys.argv[2].split('|') if l]
+    if z>1: im=cv2.warpAffine(im,np.array([[z,0,OW*(.5-z*min(1-.5/z,max(.5/z,cx)))],[0,z,OH*(.5-z*min(1-.5/z,max(.5/z,cy)))]]),(OW,OH),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+    g=im.mean(2,keepdims=True); im=(g+(im-g)*1.28)*1.16; d=np.hypot((xx/1080-.5)/.62,(yy/1920-.5)/.60)[...,None]; im=im*(1-.62*np.clip(d-.55,0,1)**1.1)      # colour up, corners down: the eye goes to the middle
+    y=max(.085,min(float(sys.argv[3]),.905-.105*len(L))); assert len(sys.argv[2].replace('|',' ').split())<=4,'at most 4 words'
+    for j,l in enumerate(L):      # all text stays in the part that YouTube never crops (y 150 to 1770); the last line is yellow
+        T=text(l,212,2,y+j*.105,'lilita.ttf'); sh=np.clip(cv2.GaussianBlur(cv2.dilate(T,np.ones((25,25))),(0,0),4),0,1)[...,None]; im=im*(1-sh*.95); im=im*(1-T)+T*np.array([60,215,255] if j==len(L)-1 else [240,250,255],'f')
+    im=np.clip(im,0,255).astype('uint8'); cv2.imwrite('thumb.jpg',im,[cv2.IMWRITE_JPEG_QUALITY,90]); cv2.imwrite('thumb_small.png',cv2.resize(im,(120,213),interpolation=cv2.INTER_AREA))
+elif sys.argv[1]=='check':     # run before every upload: stops with an error when the film or thumbnail breaks the rules
+    v=cv2.VideoCapture('film.mp4'); fps=v.get(5); n=int(v.get(7)); F=[]; bad=[]
+    for i in range(int(fps*2.6)): F.append(cv2.resize(v.read()[1],(270,480)).astype('f'))
+    mid=np.median([q.mean() for q in F[24:]]); cut=next((i/fps for i in range(1,len(F)) if np.abs(F[i]-F[i-1]).mean()>22),None); mv=np.abs(F[12]-F[0]).mean(); ch=P['shots'][0][1]
+    print('frame 0 brightness %.0f (normal %.0f), movement in first half second %.1f, first cut %s s, length %.1f s'%(F[0].mean(),mid,mv,cut,n/fps))
+    if F[0].mean()<.8*mid or F[0].mean()<45: bad.append('first frame too dark')
+    if mv<1.2: bad.append('nothing moves in the first half second')
+    if cut is None: bad.append('no cut in the first 2.5 seconds')
+    if not 45<=n/fps<=61.5: bad.append('length must be 50 to 60 s')
+    t=cv2.imread('thumb.jpg')
+    if t is None or t.shape[:2]!=(1920,1080) or os.path.getsize('thumb.jpg')>2e6: bad.append('thumb.jpg missing, wrong size or over 2 MB')
+    print('CHECK OK' if not bad else 'CHECK FAILED: '+'; '.join(bad)); sys.exit(bool(bad))
 else:
     for n,_ in P['shots']: make(n)
     open('l.txt','w').write(''.join(f"file 'v/{n}.mp4'\n" for n,_ in P['shots']))
