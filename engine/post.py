@@ -67,12 +67,12 @@ def frames(n,only=None):
         if (i,tk)!=key: base=grade(n,i,tk,meta); key=(i,tk)
         z=z0+(z1-z0)*ss(t/d); o=cv2.warpAffine(base,np.array([[z,0,fx*OW*(1-z)],[0,z,fy*OH*(1-z)]]),(OW,OH),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)*VIG
         if first:
-            a=ss((t-.4)/.8)*(1-ss((t-2.9)/.8)); sh=cv2.GaussianBlur(T,(0,0),9)[...,None]; o=o*(1-sh*.6*a)*(1-.18*a); o=o*(1-T*a)+T*a*INK; o=o*ss((t+.12)/.4)
-        if last: o=o*(1-ss((t-(d-1.6))/1.4))
+            a=ss((t-1.1)/.4)*(1-ss((t-2.9)/.5)); sh=cv2.GaussianBlur(T,(0,0),9)[...,None]; o=o*(1-sh*.6*a)*(1-.18*a); o=o*(1-T*a)+T*a*INK          # never fade in from black: the first frame decides whether people swipe
+        if last: o=o*(1-ss((t-(d-.6))/.55))
         o=o+GRAIN[k%5][(k*13)%64:(k*13)%64+OH,(k*29)%64:(k*29)%64+OW][...,None]*(.4+.6*np.clip(o.mean(2,keepdims=True)/90,0,1)); yield np.clip(o,0,255).astype('uint8')
     if last and only is None:
         E=text('ClayBurst',int(72*K),6,.48)
-        for k in range(48): yield np.clip(E*ss(k/14)*(1-ss((k-34)/13))*INK,0,255).astype('uint8')
+        for k in range(28): yield np.clip(E*ss(k/6)*(1-ss((k-22)/6))*INK,0,255).astype('uint8')
 def make(n):
     if os.path.exists(f'v/{n}.mp4') and os.path.getmtime(f'v/{n}.mp4')>max(os.path.getmtime(f'fr/{n}/meta.json'),os.path.getmtime('plan.json')): return
     os.makedirs('v',exist_ok=True); tmp=f'v/{n}.tmp.mp4'

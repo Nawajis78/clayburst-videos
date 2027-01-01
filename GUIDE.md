@@ -5,11 +5,21 @@ Everything is code and free: Blender (python package bpy) for the picture, Pytho
 
 ## The owner's rules (29 Dec 2026)
 0. ONLY Shorts. Never make or upload a long-form or horizontal (16:9) video (owner, 29 Dec 2026). The one from 29 Dec 2026 was a single exception.
-1. Exactly ONE Short a day, never more (owner, 29 Dec 2026, said twice). If a day's 18:00 is taken, use the next free day. 9:16 vertical, about one minute (aim 60-72 s including the end card).
+1. Exactly ONE Short a day, never more (owner, 29 Dec 2026, said twice). If a day's 18:00 is taken, use the next free day. 9:16 vertical, about one minute (aim 50-60 s including the end card).
 2. Not childish. Meaningful, emotional, slice-of-life stories for adults and teens, with one or a few main characters.
 3. No voice, no narration, no dialogue text, no music. Only sound effects, made by our own code (`sfxlib.py`).
 4. Best-looking picture we can make. The owner loved episode 001 "The Second Cup": match or beat its light, close-ups and quiet acting.
 5. The only words in a film are the title at the start and "ClayBurst" at the end (post.py adds both).
+
+## The opening and the ending (owner asked on 1 Jan 2027 to fix low views)
+Measured in films 002 to 005: every film began on a nearly black frame (fade-in), the title lay over the first 3.7 seconds, and the end was about 3.5 seconds of fade and black card. In the Shorts feed people decide in the first moment. post.py is changed: full brightness from frame 0, title only from 1.1 to 3.4 s, end card 1.2 s.
+- FRAME 0 must work as a still picture: bright, one clear subject, the strange or painful thing already in the picture and already moving. Never an empty place waiting for something to come in. Check frames 0, 12 and 24 of film.mp4 on a phone-size picture before publishing.
+- A FACE with a clear feeling, or hands doing something surprising, is seen in the first second; a face is always seen within 2 seconds. First cut before 2.5 s, and the first three shots are 1.5 to 2.5 s long. Slow, held shots belong to the heart of the film.
+- Start in the middle of the trouble, not with the habit before it. By second 5 a stranger must know who wants what.
+- Length: 50 to 60 seconds with the end card, not more. No shot without new information.
+- The last picture should lead back to the first one, so that a replay feels natural.
+- In sound.py call `finish(shots + 1.17)`.
+- These are well-founded choices, not proof: the channel was only days old. When the owner sends Studio numbers (viewed vs swiped away, average percentage viewed), write them here and judge by them.
 
 ## Story pattern (approved with episode 001)
 - ONE place, ONE or TWO characters, ONE small object that carries the meaning and has the strongest colour in the picture.
@@ -41,7 +51,7 @@ Lesson from 004: the second character's secret was shown early (s05 to s08), so 
 6. `python3 ../../engine/render.py still s01:0.5 s01:2 ...` draws quick stills. LOOK at 2 or 3 of every shot on contact sheets and fix over several rounds: hands touch what they hold, feet stand on the floor, nothing floats, eyes look at the right thing, brows not angry by accident (brow second value: + is sad, about .4-.9), lids about .05-.35 when awake, no arm across a face, not too dark on a phone.
 7. `python3 ../../engine/render.py est` tells the render time. Keep the total under about 160. Cheap: still cameras, small movements, held poses. Costly: big moving things in close-up. Changing light redraws the whole picture, so do it in a few steps.
 8. `python3 ../../engine/render.py shots` renders everything (about 25 seconds per unit of `est`, 1 to 1.5 hours). Run it in the background and wait with commands under 10 minutes; it skips finished shots, so start it again if it stops. To redo one shot delete `fr/NAME`.
-9. `sound.py` with sfxlib: `start(seconds)`, `add(sound,time,volume,pan,reverb)`, `addst` for beds, `finish(seconds)`; total = all shots + 2 s. Sounds there: tick, ceramic, wood, thud, pour, cloth, scrape, bird, breath, drop, bed, thunder, sip; build others from `bp(nz(..))` and `modal`. Every visible action gets its sound, the room always has a quiet tone, and leave silence before the most important moment. Volumes: quiet actions .05-.12, loud ones .3. You cannot hear it, so check a loudness plot: nothing should jump out.
+9. `sound.py` with sfxlib: `start(seconds)`, `add(sound,time,volume,pan,reverb)`, `addst` for beds, `finish(seconds)`; total = all shots + 1.17 s. Sounds there: tick, ceramic, wood, thud, pour, cloth, scrape, bird, breath, drop, bed, thunder, sip; build others from `bp(nz(..))` and `modal`. Every visible action gets its sound, the room always has a quiet tone, and leave silence before the most important moment. Volumes: quiet actions .05-.12, loud ones .3. You cannot hear it, so check a loudness plot: nothing should jump out.
 10. `python3 ../../engine/post.py all` makes film.mp4 (1080x1920). Check with ffprobe and a contact sheet of the finished file.
 11. Thumbnail: `render.py thumb s09:3.4` (the strongest face, eyes visible), then `post.py thumb "TWO|WORDS" .74` makes thumb.jpg (1080x1920, under 2 MB). 1-3 short words, not over the face.
 

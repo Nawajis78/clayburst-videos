@@ -61,7 +61,7 @@ add(breath(.9),at('s13',1.1),.06); add(cloth(.5),at('s13',1.3),.05)
 add(breath(.9,False),at('s14',1.0),.035,.1); add(cloth(.4),at('s14',.6),.04,.1)
 add(cloth(.6),at('s15',.3),.06,.3); add(pebble(1.0),at('s15',1.25),.13,0,.5)
 add(breath(.8),at('s16',.3),.05); add(breath(1.1,False),at('s16',1.6),.05)
-finish(TOT+2)
+finish(TOT+1.17)
 x=wavfile.read('sfx.wav')[1].astype(float)/32768
 for n,d in D+[('end',2)]:
     y=x[int(S[n]*SR):int((S[n]+d)*SR)]; print(n,'rms %.1f peak %.2f'%(20*np.log10(np.sqrt((y**2).mean())+1e-9),np.abs(y).max()))
