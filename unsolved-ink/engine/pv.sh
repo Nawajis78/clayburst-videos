@@ -1,2 +1,2 @@
 # pv out shots...
-o=$1; shift; cd /home/claude/work/ink; rm -f /tmp/o/p_*; node prev.js "$@"; cd /tmp/o; f=""; for a in "$@"; do f="$f p_$(echo $a|cut -d: -f1,2|tr : _).jpg"; done; montage $f -resize 330x -tile 6x -geometry +4+4 $o
+o=$1; shift; cd /home/claude/work/ink; rm -f /tmp/o/p_*; node --expose-gc prev.js "$@"; cd /tmp/o; f=""; for a in "$@"; do f="$f p_$(echo $a|cut -d: -f1,2|tr : _).jpg"; done; montage $f -resize 330x -tile 6x -geometry +4+4 $o

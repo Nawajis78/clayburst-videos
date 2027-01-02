@@ -12,6 +12,14 @@ YouTube channel ID UCKtQwpJvwxRFs1e5d0WLqmA (was ClayBurst until 2 Jan 2027; the
 - Avoid the words kill, murder, death, dead, blow, bomb, suicide in script, title and description (reach and limits); say vanished, lost, never came home.
 - Look at cases/ and LOG.md: never the same case, and not the same kind of place or mystery twice in a row (sea, sky, heist, signal, lost place, strange person, strange object, code). Change country every time.
 
+## Lessons (add here, short)
+- 2 Jan 2027, the owner: "use good titles and hashtags that attract more viewers". Title: under 65 characters, a number or a year plus "nobody knows why", words people search for. Hashtags: #shorts #mystery #history, one for the case, #unsolvedmysteries. Tags: the search names of the case first.
+- Old times: engine/old.js has a street of half-timbered houses, a market with cathedral, stage, crowd (stamped sprites, 80 dancers are cheap), light moods O.mood('gold|noon|dawn|dusk|night'), drum, pipe, shoe, candle, notes. dance.js gives a dancing pose. cast.js has skirt(), beret(), beard(), gowns, coifs. Do not use this town again in the next cases: a new place for every case.
+- Memory is 8 GB: never run previews or renders while tts.py runs (the system stops one of them without a word). Render with `node --expose-gc render.js 0 2`; start it again if a worker is gone, finished shots are skipped. After a change of timeline.js delete the seg files whose length changed.
+- align.py now puts the script's words into the captions. It prints what whisper heard: when it heard something wrong at the start of a line, correct align.json by hand before rendering (compare all words).
+- Voice a little faster: `ffmpeg -i raw.wav -filter:a atempo=1.06`, before align.py. About 280 words then give 103 s.
+- Silence can be the sound idea: case 002 has no music until the story has music.
+
 ## The hook (most important)
 - Load the skill hooked-story-writer. Write FIVE first lines of different types, score them, keep the best. The line is an impossible fact plus an open question in under 5 seconds: "The FBI hunted this man for forty-five years... and never even learned his real name!"
 - The voice starts within 0.1 s (LEAD in timeline.js). Frame 0: a big face or the impossible thing, already moving, bright. A snap zoom or jolt in the first 0.5 s. First cut before 2.7 s. The second shot adds a number or proof (years running, ???, a stamp).

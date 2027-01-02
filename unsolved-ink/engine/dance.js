@@ -1,0 +1,7 @@
+// dance(t,seed,{style,bps,spin,amp}) -> pose for person(): hop on the beat, one foot always carries the weight, skirt and head follow late
+const K=require('./ink.js');const{PI,lerp,clamp,mix,hash}=K;
+module.exports=(t,sd=0,o={})=>{const st=o.style??Math.floor(hash(sd*3.7)*3),bps=o.bps||2.1+.35*hash(sd*1.9),A=o.amp??1,ph=t*bps+sd*1.37+10,k=Math.floor(ph),u=ph-k,s=k%2,q=Math.sin(PI*u),hop=.07*q*A,L=(x)=>Math.sin(PI*(ph-x));
+ const sg=s?1:-1,wide=.10+.03*hash(sd);const sup=[sg*(wide-.02),.045+hop,0],fr=hash(k+sd)>.5?[ -sg*(.16+.20*q*A),.045+.34*q*A,-.10-.30*q*A]:[-sg*(.14+.06*q),.045+.24*q*A,.05+.30*q*A];const feet=s?[fr,sup]:[sup,fr];const fa=[0,0];fa[s?0:1]=(fr[2]<0?-.5:.8)*q*A;
+ const sw=[-.13*A*L(.35)-.0,-.06*A*Math.cos(PI*(ph-.3))],w=L(0),w2=Math.cos(PI*ph);let hands,lean=.03,poles=[[-.7,-.2,.5],[.7,-.2,.5]];
+ if(st===0)hands=[[-.44-.06*w2,1.34+.16*w*A,-.14],[.44-.06*w2,1.34-.16*w*A,-.14]];else if(st===1)hands=[[-.27,.84,-.10],[.40+.08*w2,1.46+.08*w*A,-.10]];else if(st===2)hands=[[-.46,1.04+.16*w*A,-.16-.14*w],[.46,1.04-.16*w*A,-.16+.14*w]];else{lean=.34;hands=[[-.30,.66+.05*w,-.36-.06*w2],[.30,.66-.05*w,-.36+.06*w2]];poles=undefined}
+ return{yaw:(o.yaw||0)+(o.spin||0)*t+.10*w2,hip:.72+.055*q+hop,feet,fa,hands,poles,grip:st===3?['hold','hold']:st===1?['fist','open']:['open','open'],twist:.22*w*A,side:.10*w2*A*(st===3?.6:1),lean:lean+.05*q,sw,flare:clamp(Math.abs(o.spin||0)*.14+.25*q*A),head:[.16*L(.3),st===3?-.30:.05*w,.20*Math.cos(PI*(ph-.35))*A],u,q,k}};
