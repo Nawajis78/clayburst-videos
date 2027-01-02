@@ -218,10 +218,10 @@ def s_pop(t):          # harder and harder
 EH=[(BP[0]-.02,BP[1]-.62,BP[2]-.16),(BP[0]+.40,BP[1]-.44,BP[2]-.44)]
 def ears(p,t,x,y,yaw,j,**k):
     """jumps and covers both ears"""
-    kk=p.k; z=1.40*kk+.28*math.sin(PI*min(1,t/.34)); c,s=math.cos(yaw),math.sin(yaw); w=(.95 if p.man else .84)*kk; hz=z+2.62*kk; u=kf(t,(0,.55),(.25,1)); W=lambda X,Y,Z:(x+c*X-s*Y,y+s*X+c*Y,Z); f=.18*math.sin(PI*min(1,t/.34))
-    p.show(True); p.pose(loc=(x,y,z),yaw=yaw,lean=.04,hands=[W(-w,-.12,hz-1.1*(1-u)),W(w,-.12,hz-1.1*(1-u))],hrot=[(-1.5,0,yaw-.2),(-1.5,0,yaw+.2)],feet=[W(-.28,0,.1+f),W(.28,0,.1+f)],**k)
+    kk=p.k; z=1.40*kk+.42*math.sin(PI*min(1,t/.34)); c,s=math.cos(yaw),math.sin(yaw); w=(.86 if p.man else .74)*kk; hz=z+2.62*kk; u=kf(t,(0,.55),(.25,1)); W=lambda X,Y,Z:(x+c*X-s*Y,y+s*X+c*Y,Z); f=.36*math.sin(PI*min(1,t/.34))
+    p.show(True); p.pose(loc=(x,y,z),yaw=yaw,lean=.04,hands=[W(-w,-.20,hz-1.1*(1-u)),W(w,-.20,hz-1.1*(1-u))],hrot=[(-1.5,0,yaw-.2),(-1.5,0,yaw+.2)],feet=[W(-.28,0,.1+f),W(.28,0,.1+f)],**k)
 def s_jump(t):         # everybody jumps, only she does not
-    room('d3'); wcam(); scraps(t+.12); ears(WOM,t,-1.78,.45,.75,0,head=(kf(t,(0,.0),(.7,.25)),-.12,0),look=(.25,-.2),lid=blink(t,(.08,1.5),.0),brow=(.16,.9)); ears(SUI,t-.04 if t>.04 else 0,1.80,.4,-.75,1,head=(kf(t,(0,0),(.7,-.25)),-.12,0),look=(-.25,-.2),lid=blink(t,(.08,1.8),.0),brow=(.5,.9))
+    room('d3'); camera((0,-10.6,3.75),(0,.2,2.50),43.5,.6,focus=(0,-.6,3)); scraps(t+.12); ears(WOM,t,-1.66,.45,.28,0,head=(kf(t,(.3,.0),(1.0,.35)),-.06,0),look=(kf(t,(.4,0),(.9,.2)),kf(t,(.4,.05),(.9,-.2))),lid=blink(t,(1.7,),.0),brow=(.16,.9)); ears(SUI,t-.04 if t>.04 else 0,1.66,.4,-.28,1,head=(kf(t,(.3,0),(1.0,-.35)),-.06,0),look=(kf(t,(.4,0),(.9,-.2)),kf(t,(.4,.05),(.9,-.2))),lid=blink(t,(2.0,),.0),brow=(.5,.9))
     j=.16*math.sin(PI*min(1,t/.3)); u=kf(t,(0,.3),(.35,1)); hs=[(q*(.80+.05*u),.75,3.0+.95*u+j) for q in(-1,1)]; [stick(i,(h[0],h[1]-.16,h[2]+.07),(h[0]*.92,h[1]-.1,h[2]+.9)) for i,h in enumerate(hs)]
     man(t,sticks=False,loc=(0,1.85,1.42+j),lean=-.06,hands=hs,head=(-.1,kf(t,(0,0),(.5,-.28)),0),look=(-.15,kf(t,(0,-.1),(.5,-.45))),lid=0,brow=(.5,.95))
     girl(t,hands=EH,hrot=[(-1.35,0,-.25),(-.1,0,-1.35)],head=(-.36,-.02,-.18),look=(-.35,-.05),lid=blink(t,(2.0,),.34),brow=(.05,.3))
@@ -232,7 +232,7 @@ def s_empty(t):        # she feels that it is gone
     if g<1: SCR[0].location=lerp((-.35,-1.95,1.75-.45*kf(t,(0,0),(.9,1))),(.24,-2.42,1.16),g)
     girl(t,hands=h,hrot=[(-1.35+1.45*g,0,-.25+.65*g),(.1*g,0,-1.35+.95*g)],head=(kf(t,(.3,-.30),(1.0,-.34),(1.8,-.02)),kf(t,(.3,0),(1.9,-.22)),kf(t,(.5,-.12),(1.8,0),(2.8,.10))),look=(kf(t,(.2,-.3),(.8,-.4),(1.5,-.05)),kf(t,(.3,0),(1.5,-.45))),lid=blink(t,(.45,1.25,2.5),kf(t,(0,.15),(1.4,.14))),brow=(kf(t,(.4,.1),(1.8,.05)),kf(t,(.4,.3),(2.0,1.0))))
 def s_test(t):         # he knocks his sticks together behind her head: nothing
-    room('d3'); camera((0,-8.6,4.0),(.05,0,2.86),66,.45,focus=(.1,-.6,2.9)); scraps(9); K=(.95,1.45); g=kf(t,(0,0),(.7,1)); o=.30
+    room('d3'); camera((0,-8.6,4.0),(.05,0,2.86),66,.45,focus=(.1,-.6,2.9)); scraps(9); K=(11/12,17/12); g=kf(t,(0,0),(.7,1)); o=.30
     for a in K:
         if a-.25<t<a+.25: o=kf(t,(a-.25,.30),(a-.1,.42),(a,.035),(a+.25,.30))
     c=(.34,-.72,3.16); hs=[lerp((-.78,.62,3.1),(c[0]-.62-o*.5,.02,3.38),g),lerp((.78,.62,3.1),(c[0]+.62+o*.5,.02,3.38),g)]; [stick(i,(h[0],h[1]-.16,h[2]+.04),(c[0]+(-1,1)[i]*o*.9,c[1],c[2]+.05)) for i,h in enumerate(hs)]
@@ -282,7 +282,7 @@ SHOTS=[('s01',s_hook,2.2),('s02',s_pass,2.6),('s03',s_hat,1.8),('s04',s_again,3.
  ('s13',s_palm,3.2),('s14',s_tap,3.0),('s15',s_feel,2.6),('s16',s_coins,2.0),('s17',s_gift,4.0),('s18',s_end,6.0)]
 TITLE='She Turned Her Back'; SIZE=(810,1440); TITLE_Y=.80
 MARGIN=dict(s02=40,s03=45,s04=40)
-RATE={k:8 for k in('s05','s07','s10','s11','s12','s15','s17','s18')}
+RATE={k:8 for k in('s05','s07','s10','s12','s15','s17','s18')}
 ZOOM=dict(s01=(1.0,1.05,.5,.45),s12=(1.0,1.12,.5,.42),s10=(1.0,1.08,.5,.42),s18=(1.22,1.0,.5,.52),s09=(1.0,1.04,.5,.5))
 import os
 def thumb(t):          # THUMB=1 python3 ../../engine/render.py thumb tt:0

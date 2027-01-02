@@ -1,0 +1,6 @@
+# Unsolved Ink (the channel that was ClayBurst until 2 January 2027)
+Owner, 2 Jan 2027: no ClayBurst films any more. Real mysteries from around the world, 2D stickmen with depth, strong light, skeletal animation, Chatterbox voice with emotion.
+- ink.js = engine (3D skeleton, IK, 3D camera, drawn as 2D ink; light, rim, shadow, beams). cast.js = characters. sets.js = airport, cabin, 3D airliner, forest, clouds, money. shots.js = the shots of a case. timeline.js = words to shots and captions. render.js 0 2 and 1 2 = two workers. fin.sh joins picture and sound.
+- Setup: `npm i @napi-rs/canvas @fontsource/montserrat @fontsource/poppins @fontsource/special-elite`, voice: case-001/vsetup.sh, then transformers==5.2.0 diffusers==0.29.0 safetensors==0.5.3 and `pip uninstall kernels`. Narrator = ref_nar.wav. Paths in the scripts expect /home/claude/work.
+- Order: facts from two sources, script, voice (lines.json, tts.py), align.py, shots, previews (prev.js name:time:length), render, mix.py, fin.sh.
+- Logic checks that caught mistakes: no barcode in 1971; money tied to the waist as the narrator says; he wears a parachute when he jumps; seated legs bend at 90 degrees; shadows must not pass the camera.

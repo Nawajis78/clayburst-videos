@@ -42,7 +42,7 @@ for p in(-.6,.6): add(breath(.35),at('s09',.02),.09,p,.5); add(step(90),at('s09'
 for x in(.9,1.1,1.25,1.4): add(modal([700*r.uniform(.8,1.3)],[.012],[.5],.1,.004),at('s09',x),.05,-.4,.5)
 # s10 to s12 nearly silent
 add(cloth(.6),at('s10',1.0),.05,0); add(breath(.9,False),at('s10',2.2),.03)
-add(cloth(.5),at('s11',.1),.05); add(clack(1.0),at('s11',.95),.24,.1,.7); add(clack(1.03),at('s11',1.45),.26,.1,.7); add(breath(.7),at('s11',2.1),.04)
+add(cloth(.5),at('s11',.1),.05); add(clack(1.0),at('s11',.917),.24,.1,.7); add(clack(1.03),at('s11',1.417),.26,.1,.7); add(breath(.7),at('s11',2.1),.04)
 add(breath(1.0),at('s12',.2),.05); add(breath(1.3,False),at('s12',1.9),.05)
 # s13 her palm
 add(cloth(.6),at('s13',.05),.07,.3); add(step(135),at('s13',.25),.05,.3); add(drum(1.1,True),at('s13',.93),.10,.2,.3); add(breath(.7),at('s13',1.9),.03,-.2)

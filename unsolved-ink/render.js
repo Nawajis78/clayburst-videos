@@ -1,0 +1,11 @@
+// node render.js worker workers [shot names]
+const K=require('./ink.js'),X=require('./shots.js'),S=require('./sets.js'),TL=require('./timeline.js'),{spawn}=require('child_process'),fs=require('fs');const{W,H,clamp,back,outC}=K;
+const env=JSON.parse(fs.readFileSync('env07.json'));const[,,wk,wn,...only]=process.argv;fs.mkdirSync('seg',{recursive:true});
+function caption(g,T){const c=TL.CAP.find(c=>T>=c.s-.02&&T<c.e);if(!c)return;const a=.86+.14*back((T-c.s)/.14),s=c.w.join(' ');g.save();g.translate(W/2,1395);g.scale(a,a);let z=86;g.font=`${z}px Cap`;const m=g.measureText(s).width;if(m>930)z*=930/m;g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=18;g.shadowOffsetY=8;S.text(g,s,0,0,z,'#fff','Cap',20,'#0b0812');g.shadowColor='transparent';S.text(g,s,0,0,z,'#fff','Cap');g.restore()}
+async function main(){const g=K.mk(),o=K.mk();const jobs=TL.SH.filter(q=>!only.length||only.includes(q.n)).sort((a,b)=>(b.e-b.s)-(a.e-a.s)).filter((q,i)=>i%wn==wk);
+ for(const q of jobs){const f=`seg/${q.n}.mp4`;if(fs.existsSync(f)&&!only.length)continue;const n=q.e-q.s,d=n/30,t0=Date.now();const p=spawn('ffmpeg',['-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgba','-s',`${W}x${H}`,'-r','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:v','libx264','-preset','fast','-crf','17','-maxrate','16M','-bufsize','32M','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-g','60','-video_track_timescale','30000',`seg/${q.n}.tmp.mp4`],{stdio:['pipe','inherit','inherit']});
+  for(let i=0;i<n;i++){const t=i/30;K.setT(t);K.cam.cy=H/2;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.filter='none';const ev=q.n==='whisper'?(x=>{const T=(q.s/30+x-TL.S['07']+TL.LEAD['07'])*60;const k=Math.floor(T);return env[k]??0}):TL.EV[q.n];X[q.n](g,t,d,ev);
+   const T=(q.s+i)/30,z=1+.055*(1-outC(t/.22));o.setTransform(1,0,0,1,0,0);o.drawImage(g.canvas,-(z-1)*W/2,-(z-1)*H/2,W*z,H*z);caption(o,T);
+   const b=Buffer.from(o.getImageData(0,0,W,H).data.buffer);if(!p.stdin.write(b))await new Promise(r=>p.stdin.once('drain',r))}
+  p.stdin.end();const code=await new Promise(r=>p.on('close',r));if(code)throw Error('ffmpeg '+code);fs.renameSync(`seg/${q.n}.tmp.mp4`,f);console.log('SEG',q.n,n,'frames',((Date.now()-t0)/1000).toFixed(0)+'s')}console.log('WORKER DONE')}
+main();
