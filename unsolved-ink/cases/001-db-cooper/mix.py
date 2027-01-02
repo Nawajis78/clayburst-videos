@@ -25,6 +25,8 @@ def beep(f=1250,D=.09): q=tt(D); return np.sin(2*np.pi*f*q)*np.sin(np.pi*q/D)**.
 def bell(f): return modal([f,f*2.01,f*3.9],[.5,.25,.1],[.5,.2,.08],1.4,.002)
 # hook: open stairs in the night, jump, free fall
 wind('jump',.050); jet('jump',.10); add(boom(),s('jump',.02),.55,0,.5); add(cloth(.5),s('jump',.40),.25); add(boom(),s('fall',-.02),.30,0,.5)
+wind('hook',.085,300,2600,.9); add(boom(),s('hook',.0),.55,0,.5); add(boom(),s('hook',.28),.30,0,.4); [add(flap(),s('hook',x),.10*r.uniform(.5,1),r.uniform(-.8,.8),.2) for x in np.arange(.3,d('hook')-.1,.17)]
+add(stamp(),s('file',.0),.35); [add(click(1500),s('file',x),.11,0,.3) for x in np.arange(.05,d('file')*.72,.05)]; [add(stamp(),s('file',.25+i*.1),.12) for i in range(5)]; add(bell(587),s('file',d('file')*.72),.10,0,.8)
 wind('fall',.075,300,2600,.8); [add(flap(),s('fall',x),.10*r.uniform(.5,1),r.uniform(-.8,.8),.2) for x in np.arange(.05,d('fall')-.1,.17)]; [add(flap(),s('jump',x),.08*r.uniform(.5,1),r.uniform(-.8,.8),.2) for x in np.arange(1.0,d('jump'),.2)]
 wind('gone',.035,200,1100,.7); jet('gone',.03)
 # airport

@@ -24,9 +24,5 @@ const str=p=>{B.beginPath();p.forEach((q,i)=>i?B.lineTo(...q):B.moveTo(...q));B.
 // centre
 B.fillStyle='rgba(10,8,28,.80)';B.beginPath();B.roundRect(480,505,1600,430,40);B.fill();B.lineWidth=8;B.strokeStyle='#ffd76a';B.stroke();
 B.save();B.beginPath();B.roundRect(520,522,390,396,30);B.clip();B.drawImage(o.canvas,495,505,440,440);B.restore();
-S.text(B,'UNSOLVED INK',1490,655,136,'#ffffff','Cap',20);S.text(B,'REAL MYSTERIES. DRAWN IN INK.',1490,775,50,'#ffd76a','Pop');S.text(B,'New case every day',1490,848,42,'#cfd8ff','Pop');
+S.text(B,'UNSOLVED INK',1490,655,136,'#ffffff','Cap',20);S.text(B,'REAL MYSTERIES. DRAWN IN INK.',1490,775,50,'#ffd76a','Pop');S.text(B,'2 new cases every day',1490,848,42,'#cfd8ff','Pop');
 fs.writeFileSync('/home/claude/work/UnsolvedInk-banner.png',B.canvas.toBuffer('image/png'));
-// thumbnail for the first case
-K.setT(.6);g=mk();cam.cy=H/2;X.fall(g,1.2,3.3);const q=mk();{S.fillv(q,'#0a1238','#274094','#6a80c8');const N=S.clouds('n','#8ea6dc','#3c4f8e','#121a44');for(let i=0;i<9;i++)S.cl(q,N,i,hash(i*5)*W,300+i*190,1000,.8);look([0,0,-3.0],[0,.10,0],1.9);S.light({d:[-.45,.85],key:'rgba(255,230,170,1)',ka:.35,shade:'rgba(10,12,54,1)',sa:.55,rim:'rgba(170,205,255,1)',rw:10,fa:0});
- const bb=(n,z0,z1)=>{for(let i=0;i<n;i++)S.bill(q,[(hash(i*1.7+z0)-.5)*3.2,(hash(i*3.9+z0)-.5)*4.6,z0+(z1-z0)*hash(i)],i,i*2,i*3,.34)};bb(16,.6,2.4);person(q,C.cooperP,{p:[.10,-1.28,0],yaw:-.15,lean:.30,side:.14,poles:[[-.6,.2,.7],[.6,.2,.7]],hands:[[-.55,1.48,-.1],[.55,1.50,-.1]],grip:['open','open'],feet:[[-.34,.18,.34],[.36,.34,.28]],knees:[[-.5,.2,-1],[.5,.2,-1]],mid:X.tied(-.40,-.34,.25),tieUp:.7,tie:1,head:[0,.02,.05]},{mouth:{s:.5},brow:.3,mad:.3,gl:.4});bb(6,-1.6,-1.0);S.text(q,'JUMPED WITH',W/2,1470,128,'#fff','Cap',26);S.text(q,'$200,000',W/2,1625,196,'#ffe14a','Cap',30);K.post(q,0,{grade:['#3358d8','#ffb070'],ga:.2,vig:'rgba(110,100,140,1)'})}
-fs.writeFileSync('/home/claude/work/thumb-cooper.jpg',q.canvas.toBuffer('image/jpeg',92));
